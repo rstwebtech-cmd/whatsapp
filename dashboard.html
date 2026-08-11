@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dashboard — Digital Script CRM</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="app" class="active">
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <div class="brand" style="font-size:16px;"><div class="brand-mark" style="width:30px;height:30px;font-size:12px;">DS</div><div>Digital Script<div style="font-size:9.5px;color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-family:var(--font-mono);">CRM Console</div></div></div>
+      <button class="side-close" onclick="closeSidebar()">✕</button>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <div class="side-group">Workspace</div>
+      <a class="side-link active" data-panel="overview" onclick="goPanel('overview')">${'{N_HOME}'} Overview</a>
+      <a class="side-link" data-panel="inbox" onclick="goPanel('inbox')">${'{N_CHAT}'} Team Inbox <span class="pill">6</span></a>
+      <a class="side-link" data-panel="contacts" onclick="goPanel('contacts')">${'{N_USERS}'} Contacts</a>
+      <div class="side-group">Marketing</div>
+      <a class="side-link" data-panel="campaigns" onclick="goPanel('campaigns')">${'{N_SEND}'} Bulk Campaigns</a>
+      <a class="side-link" data-panel="templates" onclick="goPanel('templates')">${'{N_TEMP}'} Templates</a>
+      <a class="side-link" data-panel="automation" onclick="goPanel('automation')">${'{N_FLOW}'} Automation</a>
+      <a class="side-link" data-panel="otp" onclick="goPanel('otp')">${'{N_SHIELD}'} OTP Verification</a>
+      <a class="side-link" data-panel="analytics" onclick="goPanel('analytics')">${'{N_CHART}'} Analytics</a>
+      <div class="side-group">Business</div>
+      <a class="side-link" data-panel="team" onclick="goPanel('team')">${'{N_ROLE}'} Team & Roles</a>
+      <a class="side-link" data-panel="billing" onclick="goPanel('billing')">${'{N_CARD}'} Billing & Subscription</a>
+      <a class="side-link" data-panel="apisettings" onclick="goPanel('apisettings')">${'{N_PLUG}'} API & Payment Setup</a>
+      <a class="side-link" data-panel="settings" onclick="goPanel('settings')">${'{N_GEAR}'} Settings</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="plan-card">
+        <div class="pc-top"><b>Growth Plan</b><span>Active</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+        <small>16,020 / 25,000 msgs used</small>
+      </div>
+      <a class="side-link" href="index.html">${'{N_BACK}'} Back to website</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <div class="topbar">
+      <button class="side-hamb" onclick="openSidebar()">${'{N_MENU}'}</button>
+      <div class="topbar-search">${'{N_SEARCH}'}<input placeholder="Search contacts, campaigns, chats..."></div>
+      <div class="topbar-actions">
+        <a class="back-site" href="index.html" id="backSiteLink">← Website</a>
+        <button class="icon-btn">${'{N_BELL}'}<span class="dot"></span></button>
+        <button class="icon-btn">${'{N_HELP}'}</button>
+        <div class="who"><div class="av">DS</div><div><b>Digital Script</b><span>Agency Owner</span></div></div>
+      </div>
+    </div>
+
+    <div class="app-content">
+
+      <!-- OVERVIEW -->
+      <section class="panel active" id="panel-overview">
+        <div class="ph"><div><h1>Welcome back, Digital Script 👋</h1><p>Here's what's happening across all your WhatsApp campaigns today.</p></div><button class="btn btn-primary btn-sm" onclick="goPanel('campaigns')">${'{N_SEND}'} New Campaign</button></div>
+
+        <div class="empty-note">${'{N_INFO}'} This is a full front-end demo. Every screen and workflow is ready — connect your WhatsApp Cloud API, OTP provider and payment gateway keys inside <b style="margin:0 4px;cursor:pointer;text-decoration:underline;" onclick="goPanel('apisettings')">API & Payment Setup</b> to go fully live.</div>
+
+        <div class="stat-grid">
+          <div class="card stat-card"><div class="stat-top"><div class="stat-ic" style="background:rgba(31,232,160,.15); color:#0e8f63;">${'{N_SEND}'}</div><span class="trend up">↑ 12.4%</span></div><b class="val">48,920</b><span class="lbl">Messages sent this month</span></div>
+          <div class="card stat-card"><div class="stat-top"><div class="stat-ic" style="background:rgba(255,176,32,.18); color:#946400;">${'{N_USERS}'}</div><span class="trend up">↑ 6.1%</span></div><b class="val">12,384</b><span class="lbl">Active contacts</span></div>
+          <div class="card stat-card"><div class="stat-top"><div class="stat-ic" style="background:rgba(255,107,74,.15); color:#c94b2e;">${'{N_SHIELD}'}</div><span class="trend up">↑ 3.8%</span></div><b class="val">3,210</b><span class="lbl">OTPs verified</span></div>
+          <div class="card stat-card"><div class="stat-top"><div class="stat-ic" style="background:rgba(31,140,232,.15); color:#1266a8;">${'{N_CARD}'}</div><span class="trend down">↓ 2.2%</span></div><b class="val">₹1,42,600</b><span class="lbl">Rental revenue (MRR)</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-pad">
+            <div class="card-head"><h3>Messages sent — last 7 days</h3><span>Weekly</span></div>
+            <div class="bars" id="overviewBars"></div>
+          </div>
+          <div class="card card-pad">
+            <div class="card-head"><h3>Delivery breakdown</h3></div>
+            <div class="donut-wrap">
+              <div class="donut"><b>98%</b></div>
+              <div class="legend">
+                <div><i style="background:var(--mint)"></i> Delivered — 62%</div>
+                <div><i style="background:var(--coral)"></i> Read &amp; replied — 22%</div>
+                <div><i style="background:#E4EDE9"></i> Pending / queued — 16%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head"><h3>Recent campaigns</h3><span onclick="goPanel('campaigns')" style="cursor:pointer; color:var(--mint-dim)">View all →</span></div>
+          <table>
+            <thead><tr><th>Campaign</th><th>Client</th><th>Audience</th><th>Status</th><th>Delivered</th></tr></thead>
+            <tbody>
+              <tr><td>Diwali Mega Sale</td><td>Reseller — Aarav Realty</td><td>4,820</td><td><span class="tag green">Sent</span></td><td>98%</td></tr>
+              <tr><td>New Batch Enrollment</td><td>Nova Coaching Institute</td><td>1,240</td><td><span class="tag amber">Scheduled</span></td><td>—</td></tr>
+              <tr><td>Cart Recovery Flow</td><td>Zaika Foods E-com</td><td>860</td><td><span class="tag green">Sent</span></td><td>94%</td></tr>
+              <tr><td>Weekend Offer Blast</td><td>Digital Script (Self)</td><td>2,110</td><td><span class="tag red">Failed — API limit</span></td><td>41%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INBOX -->
+      <section class="panel" id="panel-inbox">
+        <div class="ph"><div><h1>Team Inbox</h1><p>Every WhatsApp reply lands here — assign, tag and reply as a team.</p></div></div>
+        <div class="card chat-shell">
+          <div class="chat-list" id="chatList"></div>
+          <div class="chat-window">
+            <div class="chat-window-head"><div class="avatar-sm" style="width:36px;height:36px;">RS</div><div><b style="font-size:13.5px;">Riya Sharma</b><div style="font-size:11px;color:#5b6b64;">+91 98xxxxxx21 · Nova Coaching Institute</div></div><span class="tag green" style="margin-left:auto;">Online</span></div>
+            <div class="chat-msgs" id="chatMsgs">
+              <div class="msg in">Hi, I saw your ad for the new batch. Kab start ho raha hai?</div>
+              <div class="msg out">Hi Riya! Naya batch 15 August se start ho raha hai. Kaunsa subject chahiye aapko?</div>
+              <div class="msg in">Maths ka batch chahiye, weekend wala</div>
+              <div class="msg out">Perfect — weekend Maths batch available hai. Main aapko fee details bhej deta hoon 👍</div>
+            </div>
+            <div class="chat-input"><input class="field" placeholder="Type a reply... (demo — connect API to send)"><button class="btn btn-primary btn-sm" onclick="showToast('Message queued — connect WhatsApp API to actually send')">Send</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTS -->
+      <section class="panel" id="panel-contacts">
+        <div class="ph"><div><h1>Contacts</h1><p>12,384 contacts across 6 active client accounts.</p></div><button class="btn btn-primary btn-sm" onclick="showToast('Import CSV — connect your data source to enable')">${'{N_UP}'} Import Contacts</button></div>
+        <div class="card card-pad">
+          <div class="toolbar">
+            <input class="field" placeholder="Search contacts...">
+            <select class="field"><option>All segments</option><option>Hot leads</option><option>Customers</option><option>Cold</option></select>
+            <select class="field"><option>All clients</option><option>Aarav Realty</option><option>Nova Coaching</option><option>Zaika Foods</option></select>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm">${'{N_FILTER}'} Filter</button>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Phone</th><th>Segment</th><th>Client account</th><th>Last activity</th><th>Status</th></tr></thead>
+            <tbody id="contactsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAMPAIGNS -->
+      <section class="panel" id="panel-campaigns">
+        <div class="ph"><div><h1>Bulk Campaigns</h1><p>Compose, schedule and track WhatsApp broadcasts.</p></div></div>
+        <div class="tabs"><button class="tab-btn active" onclick="campTab(this,'compose')">Compose New</button><button class="tab-btn" onclick="campTab(this,'history')">History</button></div>
+
+        <div id="camp-compose">
+          <div class="grid-2">
+            <div class="card card-pad">
+              <div class="card-head"><h3>Broadcast details</h3></div>
+              <div class="form-grid full">
+                <div class="f-group"><label>Campaign name</label><input class="field" placeholder="e.g. Diwali Mega Sale Blast" value="Weekend Flash Offer"></div>
+                <div class="f-group"><label>Client / sub-account</label><select class="field"><option>Digital Script (Self)</option><option>Aarav Realty</option><option>Nova Coaching Institute</option><option>Zaika Foods E-com</option></select></div>
+                <div class="f-group"><label>Message template</label><select class="field"><option>flash_offer_v2 — Marketing</option><option>order_confirmation — Utility</option><option>appointment_reminder — Utility</option><option>new_batch_alert — Marketing</option></select></div>
+                <div class="f-group"><label>Message preview</label><textarea class="field" readonly>Hi {{1}}, 🎉 Weekend flash sale is live! Flat 30% off on all items till Sunday midnight. Reply SHOP to get your code.</textarea></div>
+                <div class="form-grid">
+                  <div class="f-group"><label>Target segment</label><select class="field"><option>All contacts (4,820)</option><option>Hot leads (1,210)</option><option>Past customers (2,640)</option></select></div>
+                  <div class="f-group"><label>Send throttle</label><select class="field"><option>Fast — 60 msgs/min</option><option>Safe — 20 msgs/min</option><option>Custom</option></select></div>
+                </div>
+                <div class="form-grid">
+                  <div class="f-group"><label>Schedule</label><input class="field" type="datetime-local"></div>
+                  <div class="f-group"><label>Sender number</label><select class="field"><option>+91 98765 43210 (Primary)</option><option>+91 91234 56780 (Client B)</option></select></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:12px; margin-top:20px;">
+                <button class="btn btn-primary" onclick="showToast('Campaign scheduled — plug your WhatsApp API key to send live')">${'{N_SEND}'} Schedule Broadcast</button>
+                <button class="btn btn-ghost" onclick="showToast('Saved as draft')">Save Draft</button>
+              </div>
+            </div>
+            <div class="card card-pad">
+              <div class="card-head"><h3>Live preview</h3><span>WhatsApp</span></div>
+              <div class="phone" style="width:100%; height:420px; margin:0 auto;">
+                <div class="phone-head" style="padding:16px;"><div class="av"></div><div><b style="font-size:13px;">Digital Script Business</b><span style="font-size:10px;">via WhatsApp Business API</span></div></div>
+                <div class="phone-body" style="height:320px;">
+                  <div class="bubble in" style="animation-delay:.1s;">Hi Aditi, 🎉 Weekend flash sale is live! Flat 30% off on all items till Sunday midnight. Reply SHOP to get your code.<span class="tick">✓✓</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="camp-history" style="display:none;">
+          <div class="card card-pad">
+            <table>
+              <thead><tr><th>Campaign</th><th>Client</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Replied</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Diwali Mega Sale</td><td>Aarav Realty</td><td>4,820</td><td>4,724</td><td>3,110</td><td>412</td><td><span class="tag green">Completed</span></td></tr>
+                <tr><td>New Batch Enrollment</td><td>Nova Coaching</td><td>1,240</td><td>1,240</td><td>—</td><td>—</td><td><span class="tag amber">Scheduled</span></td></tr>
+                <tr><td>Cart Recovery Flow</td><td>Zaika Foods</td><td>860</td><td>808</td><td>601</td><td>96</td><td><span class="tag green">Completed</span></td></tr>
+                <tr><td>Weekend Offer Blast</td><td>Digital Script</td><td>2,110</td><td>865</td><td>402</td><td>28</td><td><span class="tag red">API limit hit</span></td></tr>
+                <tr><td>Loyalty Reminder</td><td>Zaika Foods</td><td>3,050</td><td>2,981</td><td>2,204</td><td>310</td><td><span class="tag green">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATES -->
+      <section class="panel" id="panel-templates">
+        <div class="ph"><div><h1>Message Templates</h1><p>Reusable, provider-approved templates for campaigns and automation.</p></div><button class="btn btn-primary btn-sm" onclick="showToast('Template submitted for provider approval')">${'{N_PLUS}'} New Template</button></div>
+        <div class="card card-pad">
+          <table>
+            <thead><tr><th>Template name</th><th>Category</th><th>Language</th><th>Used in</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>flash_offer_v2</td><td>Marketing</td><td>English + Hindi</td><td>4 campaigns</td><td><span class="tag green">Approved</span></td><td><a style="color:var(--mint-dim); font-size:12.5px;" href="javascript:void(0)">Edit</a></td></tr>
+              <tr><td>order_confirmation</td><td>Utility</td><td>English</td><td>12 campaigns</td><td><span class="tag green">Approved</span></td><td><a style="color:var(--mint-dim); font-size:12.5px;" href="javascript:void(0)">Edit</a></td></tr>
+              <tr><td>appointment_reminder</td><td>Utility</td><td>Hindi</td><td>3 campaigns</td><td><span class="tag amber">In review</span></td><td><a style="color:var(--mint-dim); font-size:12.5px;" href="javascript:void(0)">Edit</a></td></tr>
+              <tr><td>new_batch_alert</td><td>Marketing</td><td>Hindi</td><td>1 campaign</td><td><span class="tag green">Approved</span></td><td><a style="color:var(--mint-dim); font-size:12.5px;" href="javascript:void(0)">Edit</a></td></tr>
+              <tr><td>festive_greeting</td><td>Marketing</td><td>English + Hindi</td><td>0 campaigns</td><td><span class="tag red">Rejected</span></td><td><a style="color:var(--mint-dim); font-size:12.5px;" href="javascript:void(0)">Fix & resubmit</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AUTOMATION -->
+      <section class="panel" id="panel-automation">
+        <div class="ph"><div><h1>Automation</h1><p>Trigger-based flows that run without manual sending.</p></div><button class="btn btn-primary btn-sm" onclick="showToast('New flow builder opened (demo)')">${'{N_PLUS}'} New Flow</button></div>
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <div class="card-head"><h3>Cart Recovery — Zaika Foods</h3><span class="tag green">Active</span></div>
+          <div class="flow-canvas">
+            <div class="flow-node"><span class="fn-tag">Trigger</span><b>Cart abandoned</b><p>No checkout in 2 hours</p></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><span class="fn-tag">Action</span><b>Send WhatsApp template</b><p>cart_recovery_v1</p></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><span class="fn-tag">Wait</span><b>Wait 24 hours</b><p>If no reply</p></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><span class="fn-tag">Action</span><b>Send 10% coupon</b><p>discount_nudge</p></div>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head"><h3>All automations</h3></div>
+          <table>
+            <thead><tr><th>Flow</th><th>Trigger</th><th>Client</th><th>Runs (30d)</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Welcome new lead</td><td>New contact added</td><td>Aarav Realty</td><td>412</td><td><span class="tag green">Active</span></td></tr>
+              <tr><td>Cart recovery</td><td>Cart abandoned</td><td>Zaika Foods</td><td>860</td><td><span class="tag green">Active</span></td></tr>
+              <tr><td>Batch reminder</td><td>1 day before class</td><td>Nova Coaching</td><td>240</td><td><span class="tag green">Active</span></td></tr>
+              <tr><td>Feedback request</td><td>Order delivered</td><td>Zaika Foods</td><td>0</td><td><span class="tag gray">Paused</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OTP -->
+      <section class="panel" id="panel-otp">
+        <div class="ph"><div><h1>OTP Verification</h1><p>Send and verify one-time passcodes over WhatsApp for login, checkout or lead confirmation.</p></div></div>
+        <div class="grid-2">
+          <div class="card card-pad">
+            <div class="card-head"><h3>Send test OTP</h3><span>Demo mode</span></div>
+            <div class="form-grid">
+              <div class="f-group"><label>Phone number</label><input class="field" placeholder="+91 98765 43210"></div>
+              <div class="f-group"><label>OTP length</label><select class="field"><option>4 digits</option><option>6 digits</option></select></div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:16px;" onclick="showToast('Demo OTP 4821 sent — connect an OTP/API provider to go live')">${'{N_SHIELD}'} Send OTP</button>
+            <div style="margin-top:24px;">
+              <label style="font-size:12.5px; font-weight:600; color:#3a4a44;">Enter OTP to verify</label>
+              <div class="otp-boxes"><input maxlength="1" value="4"><input maxlength="1" value="8"><input maxlength="1" value="2"><input maxlength="1" value="1"></div>
+              <button class="btn btn-coral btn-sm" onclick="showToast('OTP verified successfully ✅')">Verify</button>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="card-head"><h3>Verification log</h3></div>
+            <table>
+              <thead><tr><th>Phone</th><th>Purpose</th><th>Status</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr><td>+91 98xxxxxx21</td><td>Login</td><td><span class="tag green">Verified</span></td><td>2m ago</td></tr>
+                <tr><td>+91 90xxxxxx45</td><td>Checkout</td><td><span class="tag green">Verified</span></td><td>14m ago</td></tr>
+                <tr><td>+91 88xxxxxx90</td><td>Lead confirm</td><td><span class="tag amber">Pending</span></td><td>22m ago</td></tr>
+                <tr><td>+91 97xxxxxx12</td><td>Login</td><td><span class="tag red">Expired</span></td><td>1h ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="panel" id="panel-analytics">
+        <div class="ph"><div><h1>Analytics</h1><p>Performance across all client accounts.</p></div><select class="field"><option>Last 30 days</option><option>Last 7 days</option><option>This year</option></select></div>
+        <div class="stat-grid">
+          <div class="card stat-card"><b class="val">98.2%</b><span class="lbl">Avg. delivery rate</span></div>
+          <div class="card stat-card"><b class="val">64.1%</b><span class="lbl">Avg. read rate</span></div>
+          <div class="card stat-card"><b class="val">11.8%</b><span class="lbl">Avg. reply rate</span></div>
+          <div class="card stat-card"><b class="val">4.6x</b><span class="lbl">Avg. campaign ROI</span></div>
+        </div>
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <div class="card-head"><h3>Messages sent vs delivered — 30 days</h3></div>
+          <div class="bars" id="analyticsBars" style="height:180px;"></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head"><h3>Top performing campaigns</h3></div>
+          <table>
+            <thead><tr><th>Campaign</th><th>Sent</th><th>Read rate</th><th>Reply rate</th><th>Revenue attributed</th></tr></thead>
+            <tbody>
+              <tr><td>Diwali Mega Sale</td><td>4,820</td><td>68%</td><td>9.1%</td><td>₹2,84,000</td></tr>
+              <tr><td>Cart Recovery Flow</td><td>860</td><td>72%</td><td>13.4%</td><td>₹96,200</td></tr>
+              <tr><td>Loyalty Reminder</td><td>3,050</td><td>73%</td><td>10.2%</td><td>₹1,42,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEAM & ROLES -->
+      <section class="panel" id="panel-team">
+        <div class="ph"><div><h1>Team & Roles</h1><p>Control exactly what every teammate or client login can access.</p></div><button class="btn btn-primary btn-sm" onclick="showToast('Invite sent — connect email/SMTP to deliver')">${'{N_PLUS}'} Invite member</button></div>
+        <div class="role-grid">
+          <div class="card role-card"><div class="rc-top"><h4>Owner</h4><span class="role-count">1</span></div><p>Full access — billing, API keys, all client accounts, team management.</p></div>
+          <div class="card role-card"><div class="rc-top"><h4>Admin</h4><span class="role-count">3</span></div><p>Manage campaigns, contacts, templates and team — no billing or API keys.</p></div>
+          <div class="card role-card"><div class="rc-top"><h4>Manager</h4><span class="role-count">6</span></div><p>Create & send campaigns, view analytics for assigned client accounts only.</p></div>
+          <div class="card role-card"><div class="rc-top"><h4>Agent</h4><span class="role-count">14</span></div><p>Reply to inbox conversations only — no campaign or contact export access.</p></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head"><h3>Members</h3></div>
+          <table>
+            <thead><tr><th>Member</th><th>Role</th><th>Client access</th><th>Last active</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="avatar-sm">DS</span>Digital Script (You)</td><td><select class="field" style="padding:6px 10px; font-size:12px;"><option>Owner</option></select></td><td>All accounts</td><td>Now</td><td></td></tr>
+              <tr><td><span class="avatar-sm">PK</span>Priya Kapoor</td><td><select class="field" style="padding:6px 10px; font-size:12px;"><option>Admin</option><option>Manager</option><option>Agent</option></select></td><td>All accounts</td><td>10m ago</td><td><a style="color:var(--coral); font-size:12px;" href="javascript:void(0)" onclick="showToast('Member removed')">Remove</a></td></tr>
+              <tr><td><span class="avatar-sm">RV</span>Rohit Verma</td><td><select class="field" style="padding:6px 10px; font-size:12px;"><option>Manager</option><option selected>Manager</option><option>Agent</option></select></td><td>Aarav Realty, Zaika Foods</td><td>1h ago</td><td><a style="color:var(--coral); font-size:12px;" href="javascript:void(0)" onclick="showToast('Member removed')">Remove</a></td></tr>
+              <tr><td><span class="avatar-sm">SN</span>Sneha Nair</td><td><select class="field" style="padding:6px 10px; font-size:12px;"><option>Agent</option></select></td><td>Nova Coaching</td><td>3h ago</td><td><a style="color:var(--coral); font-size:12px;" href="javascript:void(0)" onclick="showToast('Member removed')">Remove</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BILLING -->
+      <section class="panel" id="panel-billing">
+        <div class="ph"><div><h1>Billing & Subscription</h1><p>Your plan, plus every client sub-account you rent this CRM to.</p></div></div>
+        <div class="upgrade-cards" style="margin-bottom:24px;">
+          <div class="card upgrade-card current"><span class="tag green" style="position:absolute; top:16px; right:16px;">Current</span><h3 style="font-family:var(--font-display); font-size:17px;">Growth Plan</h3><p style="font-size:13px; color:#5b6b64; margin:8px 0 14px;">₹2,999/mo · renews 1 Sep 2026</p><div class="progress-wrap"><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div><small style="font-size:11px; color:#5b6b64;">16,020 / 25,000 messages used</small></div><button class="btn btn-ghost btn-sm" style="width:100%; margin-top:16px;" onclick="showToast('Manage billing — connect payment gateway to enable')">Manage plan</button></div>
+          <div class="card upgrade-card"><h3 style="font-family:var(--font-display); font-size:17px;">Agency / White-label</h3><p style="font-size:13px; color:#5b6b64; margin:8px 0 14px;">₹7,999/mo · unlimited client sub-accounts</p><ul style="list-style:none; font-size:12.5px; color:#3a4a44; display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"><li>✓ Full white-label branding</li><li>✓ Unlimited numbers</li><li>✓ Your own gateway keys</li></ul><button class="btn btn-coral btn-sm" style="width:100%;" onclick="showToast('Upgrade requested — connect payment gateway to charge live')">Upgrade now</button></div>
+          <div class="card upgrade-card"><h3 style="font-family:var(--font-display); font-size:17px;">Add-on: extra messages</h3><p style="font-size:13px; color:#5b6b64; margin:8px 0 14px;">Top up 10,000 messages instantly</p><div class="price" style="font-size:24px; margin-bottom:14px;">₹599</div><button class="btn btn-ghost btn-sm" style="width:100%;" onclick="showToast('Top-up added to cart (demo)')">Buy top-up</button></div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <div class="card-head"><h3>Client sub-accounts you're renting this CRM to</h3><button class="btn btn-primary btn-sm" onclick="showToast('New client sub-account created')">${'{N_PLUS}'} Add client</button></div>
+          <table>
+            <thead><tr><th>Client</th><th>Plan you charge</th><th>Billing cycle</th><th>Next invoice</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Aarav Realty</td><td>₹4,999/mo</td><td>Monthly</td><td>1 Sep 2026</td><td><span class="tag green">Paid</span></td></tr>
+              <tr><td>Nova Coaching Institute</td><td>₹3,499/mo</td><td>Monthly</td><td>5 Sep 2026</td><td><span class="tag green">Paid</span></td></tr>
+              <tr><td>Zaika Foods E-com</td><td>₹4,999/mo</td><td>Monthly</td><td>12 Sep 2026</td><td><span class="tag amber">Due in 3 days</span></td></tr>
+              <tr><td>Local Fitness Studio</td><td>₹1,499/mo</td><td>Monthly</td><td>28 Aug 2026</td><td><span class="tag red">Payment failed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head"><h3>Your invoices</h3></div>
+          <table>
+            <thead><tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>INV-2026-0812</td><td>1 Aug 2026</td><td>₹2,999</td><td><span class="tag green">Paid</span></td><td><a href="javascript:void(0)" style="color:var(--mint-dim); font-size:12.5px;">Download</a></td></tr>
+              <tr><td>INV-2026-0711</td><td>1 Jul 2026</td><td>₹2,999</td><td><span class="tag green">Paid</span></td><td><a href="javascript:void(0)" style="color:var(--mint-dim); font-size:12.5px;">Download</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- API & PAYMENT SETUP -->
+      <section class="panel" id="panel-apisettings">
+        <div class="ph"><div><h1>API & Payment Setup</h1><p>Drop in your real credentials here whenever you're ready — everything else already works with them.</p></div></div>
+        <div class="empty-note">${'{N_INFO}'} Demo mode — no live keys are stored or called yet. Paste real credentials below and hook up your backend to activate.</div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="api-block">
+            <div class="api-block-left"><div class="api-ic" style="background:rgba(31,232,160,.15); color:#0e8f63;">${'{N_CHAT}'}</div><div><b>WhatsApp Cloud / Business API</b><div class="sub">Meta Cloud API, Gupshup, Twilio or any BSP</div></div></div>
+            <div class="switch on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="padding:0 20px 20px;">
+            <div class="form-grid">
+              <div class="f-group"><label>API Base URL</label><input class="field" placeholder="https://graph.facebook.com/v19.0/"></div>
+              <div class="f-group"><label>Phone Number ID</label><input class="field" placeholder="1029384756xxxxx"></div>
+              <div class="f-group"><label>Access Token</label><input class="field" type="password" placeholder="EAAG...(demo — paste later)"></div>
+              <div class="f-group"><label>Webhook Verify Token</label><input class="field" placeholder="digitalscript_webhook_2026"></div>
+            </div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-left"><div class="api-ic" style="background:rgba(255,176,32,.18); color:#946400;">${'{N_SHIELD}'}</div><div><b>OTP / Verification Provider</b><div class="sub">MSG91, 2Factor, Twilio Verify etc.</div></div></div>
+            <div class="switch" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="padding:0 20px 20px;">
+            <div class="form-grid">
+              <div class="f-group"><label>Provider API Key</label><input class="field" type="password" placeholder="Paste OTP provider key"></div>
+              <div class="f-group"><label>Sender ID / Template</label><input class="field" placeholder="DGTSCR OTP template"></div>
+            </div>
+          </div>
+          <div class="api-block">
+            <div class="api-block-left"><div class="api-ic" style="background:rgba(31,140,232,.15); color:#1266a8;">${'{N_CARD}'}</div><div><b>Payment Gateway</b><div class="sub">Razorpay, Stripe, PayU or Cashfree</div></div></div>
+            <div class="switch" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="padding:0 20px 20px;">
+            <div class="form-grid">
+              <div class="f-group"><label>Gateway</label><select class="field"><option>Razorpay</option><option>Stripe</option><option>PayU</option><option>Cashfree</option></select></div>
+              <div class="f-group"><label>Key ID</label><input class="field" placeholder="rzp_live_xxxxxxxx"></div>
+              <div class="f-group"><label>Key Secret</label><input class="field" type="password" placeholder="••••••••••••"></div>
+              <div class="f-group"><label>Webhook Secret</label><input class="field" type="password" placeholder="••••••••••••"></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Settings saved locally — wire up your backend to persist & activate')">${'{N_CHECK}'} Save configuration</button>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" id="panel-settings">
+        <div class="ph"><div><h1>Settings</h1><p>Agency profile & white-label branding.</p></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <div class="card-head"><h3>Agency profile</h3></div>
+          <div class="form-grid">
+            <div class="f-group"><label>Agency name</label><input class="field" value="Digital Script"></div>
+            <div class="f-group"><label>Support email</label><input class="field" value="digitalscript07@gmail.com"></div>
+            <div class="f-group"><label>Contact number</label><input class="field" value="+91 99583 13201"></div>
+            <div class="f-group"><label>Brand accent color</label><input class="field" value="#1FE8A0"></div>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head"><h3>White-label options</h3></div>
+          <div class="api-block" style="padding:0 0 16px;"><div class="api-block-left"><div><b>Custom domain per client</b><div class="sub">e.g. crm.aaravrealty.com</div></div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="api-block" style="padding:0 0 16px;"><div class="api-block-left"><div><b>Hide "Powered by Digital Script"</b><div class="sub">Available on Agency plan</div></div></div><div class="switch" onclick="this.classList.toggle('on')"></div></div>
+          <div class="api-block" style="padding:0;"><div class="api-block-left"><div><b>Client can invite their own team</b><div class="sub">Sub-accounts manage their own Agents</div></div></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

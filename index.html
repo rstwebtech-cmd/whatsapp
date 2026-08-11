@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Digital Script CRM — WhatsApp Marketing & Automation Platform</title>
+<meta name="description" content="Digital Script CRM — white-label WhatsApp marketing, bulk messaging, OTP verification, automation and analytics platform built for agencies to run and rent out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav id="site-nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="brand-mark">DS</div><div><div>Digital Script<span style="color:var(--mint)">CRM</span></div><small>WhatsApp Growth OS</small></div></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#whitelabel">Rent / White-label</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-ghost btn-sm" onclick="location.href='dashboard.html'">Dashboard Login</button>
+      <button class="btn btn-primary btn-sm" onclick="location.href='dashboard.html'">Start Free Trial</button>
+      <button class="hamburger" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div id="mobileMenu" style="display:none; flex-direction:column; padding:10px 24px 20px; gap:4px; border-top:1px solid var(--line);">
+    <a href="#features" class="side-link" style="color:var(--paper)">Features</a>
+    <a href="#how" class="side-link" style="color:var(--paper)">How it works</a>
+    <a href="#pricing" class="side-link" style="color:var(--paper)">Pricing</a>
+    <a href="#whitelabel" class="side-link" style="color:var(--paper)">Rent / White-label</a>
+    <a href="#contact" class="side-link" style="color:var(--paper)">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Built by Digital Script Agency</div>
+      <h1>One WhatsApp CRM to run every client's marketing — <span class="accent">and rent it out as your own.</span></h1>
+      <p class="lead">Bulk campaigns, OTP verification, automation, role-based team access and a subscription billing engine — packaged as a white-label product you can resell monthly under your agency's brand.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="location.href='dashboard.html'">Open Live Dashboard →</button>
+        <a href="#whitelabel" class="btn btn-ghost">See rental / reseller plan</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>10K+</b><span>Msgs / min capacity</span></div>
+        <div><b>99.2%</b><span>Delivery rate</span></div>
+        <div><b>&lt; 3s</b><span>OTP delivery time</span></div>
+        <div><b>Unlimited</b><span>Sub-accounts to rent</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="float-chip c1"><span class="dot-live"></span> Campaign live</div>
+      <div class="float-chip c2">✅ OTP verified in 2.1s</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <div class="av"></div>
+          <div><b>Diwali Sale Broadcast</b><span>● sending to 4,820 contacts</span></div>
+        </div>
+        <div class="phone-body" id="phoneBody"></div>
+        <div class="phone-stat"><div><b id="sentCounter">0</b> <span>messages sent</span></div><div style="text-align:right;"><b style="color:var(--paper); font-size:13px;">98%</b><span>delivered</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="container strip-inner">
+  <span>Trusted stack for &nbsp;<b>Real Estate</b></span><span><b>E-commerce</b></span><span><b>Coaching Institutes</b></span><span><b>Local Service Agencies</b></span><span><b>Marketing Resellers</b></span>
+</div></div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Platform</div>
+      <h2>Every feature a rentable WhatsApp CRM needs</h2>
+      <p>Plug real APIs later — the entire product surface, UI and workflow logic is ready today.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">${'{ICON_BULK}'}</div><h3>Bulk Messaging Engine</h3><p>Send templated broadcasts to thousands of contacts with throttling, scheduling and delivery tracking.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_OTP}'}</div><h3>OTP & Verification API</h3><p>Plug-and-play OTP send/verify flow for login, checkout or lead confirmation — demo-ready today.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_SEG}'}</div><h3>Contacts & Segments</h3><p>Import, tag and segment audiences by behaviour, tags, city or purchase stage.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_FLOW}'}</div><h3>Automation Builder</h3><p>Drag-style flow logic for welcome messages, drip sequences and abandoned-cart nudges.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_TEMP}'}</div><h3>Template Library</h3><p>Pre-approved WhatsApp template manager with variables, categories and status tracking.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_ROLE}'}</div><h3>Team Roles & Access</h3><p>Owner, Admin, Manager, Agent roles — control exactly what each teammate or client can touch.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_CHART}'}</div><h3>Live Analytics</h3><p>Delivery, read-rate, reply-rate and campaign ROI dashboards updated in real time.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_LABEL}'}</div><h3>White-label & Rental</h3><p>Rebrand the whole app with your client's logo and rent it out on a monthly subscription.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_PAY}'}</div><h3>Payment Gateway Ready</h3><p>Razorpay / Stripe slots built into billing so subscription collection can go live in minutes.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_API}'}</div><h3>Swap-in API Keys</h3><p>Settings panel built for WhatsApp Cloud API, Business API or any BSP token you choose later.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_CHAT}'}</div><h3>Shared Team Inbox</h3><p>One unified inbox for every incoming WhatsApp conversation, assignable across agents.</p></div>
+      <div class="feat reveal"><div class="ic">${'{ICON_MOBILE}'}</div><h3>Fully Responsive</h3><p>Animated, mobile-first UI — usable as a real day-to-day app on phone, tablet or desktop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Workflow</div>
+      <h2>From number connect to delivered message</h2>
+      <p>The exact sequence every rented sub-account follows inside the dashboard.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><div class="step-line"></div><h4>Connect number</h4><p>Link a WhatsApp Business number and paste your API/webhook credentials in Settings.</p></div>
+      <div class="step reveal"><div class="num">2</div><div class="step-line"></div><h4>Import contacts</h4><p>Upload CSV or sync a segment — tag by city, interest or funnel stage.</p></div>
+      <div class="step reveal"><div class="num">3</div><div class="step-line"></div><h4>Build campaign</h4><p>Pick a template, personalise variables, choose audience and schedule the send.</p></div>
+      <div class="step reveal"><div class="num">4</div><h4>Send & track</h4><p>Watch delivery, read-rate and replies land in the shared inbox in real time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Subscription Plans</div>
+      <h2>Price it once, rent it to every client</h2>
+      <p>These are the exact plan tiers wired into the dashboard's Billing panel — edit freely before going live.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan reveal">
+        <h3>Starter</h3><p class="desc">Solo business or single client</p>
+        <div class="price">₹999<span>/mo</span></div>
+        <div class="rent-note">Suggested resell: ₹1,499/mo</div>
+        <ul>
+          <li>${'{CHECK}'}1 WhatsApp number</li><li>${'{CHECK}'}2,000 messages/month</li><li>${'{CHECK}'}Bulk broadcast + templates</li><li>${'{CHECK}'}OTP verification (500/mo)</li><li>${'{CHECK}'}2 team roles</li><li>${'{CHECK}'}Basic analytics</li>
+        </ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="location.href='dashboard.html'">Choose Starter</button>
+      </div>
+      <div class="plan pop reveal">
+        <div class="badge">Most rented</div>
+        <h3>Growth</h3><p class="desc">Agencies managing multiple clients</p>
+        <div class="price">₹2,999<span>/mo</span></div>
+        <div class="rent-note">Suggested resell: ₹4,999/mo</div>
+        <ul>
+          <li>${'{CHECK}'}5 WhatsApp numbers</li><li>${'{CHECK}'}25,000 messages/month</li><li>${'{CHECK}'}Automation flow builder</li><li>${'{CHECK}'}OTP verification (5,000/mo)</li><li>${'{CHECK}'}Unlimited team roles</li><li>${'{CHECK}'}Advanced analytics + exports</li><li>${'{CHECK}'}Payment gateway billing</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%" onclick="location.href='dashboard.html'">Choose Growth</button>
+      </div>
+      <div class="plan reveal">
+        <h3>Agency / White-label</h3><p class="desc">Rent the entire platform under your brand</p>
+        <div class="price">₹7,999<span>/mo</span></div>
+        <div class="rent-note">Unlimited client sub-accounts</div>
+        <ul>
+          <li>${'{CHECK}'}Unlimited numbers</li><li>${'{CHECK}'}Unlimited messages (fair use)</li><li>${'{CHECK}'}Full white-label branding</li><li>${'{CHECK}'}Client sub-account billing</li><li>${'{CHECK}'}Your own payment gateway keys</li><li>${'{CHECK}'}Priority support</li>
+        </ul>
+        <button class="btn btn-coral" style="width:100%" onclick="location.href='dashboard.html'">Choose Agency</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHITE LABEL -->
+<section class="section" id="whitelabel" style="padding-top:0;">
+  <div class="container">
+    <div class="callout reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">For Digital Script & resellers</div>
+        <h3>Sell one login. Bill every client. Keep 100% of the markup.</h3>
+        <p>Spin up a branded sub-account per client from the Billing panel, set their monthly price, connect their WhatsApp number and let the built-in subscription engine collect payment on your behalf.</p>
+        <div class="hero-ctas" style="margin-bottom:0;">
+          <button class="btn btn-primary" onclick="location.href='dashboard.html'">Preview reseller dashboard</button>
+          <a href="#contact" class="btn btn-ghost">Talk to Digital Script</a>
+        </div>
+      </div>
+      <div class="callout-stats">
+        <div class="cs"><div><b>28</b><span> active client sub-accounts (demo)</span></div></div>
+        <div class="cs"><div><b>₹1.4L</b><span> monthly recurring value (demo)</span></div></div>
+        <div class="cs"><div><b>3 clicks</b><span> to rebrand a new client instance</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><div class="brand-mark">DS</div><div>Digital Script<div style="font-size:11px;color:var(--muted); font-weight:500;">CRM</div></div></div>
+        <p>A WhatsApp marketing & automation CRM designed by Digital Script — built to run in-house and to rent out to clients under your own brand.</p>
+        <div class="foot-contact">
+          <a href="mailto:digitalscript07@gmail.com">✉ digitalscript07@gmail.com</a>
+          <a href="tel:+919958313201">☎ +91 99583 13201</a>
+        </div>
+      </div>
+      <div class="foot-col"><h5>Product</h5><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#whitelabel">White-label</a><a href="javascript:void(0)" onclick="location.href='dashboard.html'">Dashboard</a></div>
+      <div class="foot-col"><h5>Modules</h5><a href="javascript:void(0)" onclick="location.href='dashboard.html?panel=campaigns'">Bulk Messaging</a><a href="javascript:void(0)" onclick="location.href='dashboard.html?panel=otp'">OTP Verification</a><a href="javascript:void(0)" onclick="location.href='dashboard.html?panel=automation'">Automation</a><a href="javascript:void(0)" onclick="location.href='dashboard.html?panel=billing'">Billing & Plans</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="#contact">Contact</a><a href="javascript:void(0)">Privacy Policy</a><a href="javascript:void(0)">Terms of Service</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Digital Script. All rights reserved.</span>
+      <span>digitalscript07@gmail.com · +91 99583 13201</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
